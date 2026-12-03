@@ -86,10 +86,10 @@ function split(sw) {
 function runOnce() {
     function isolation() {
         let synth = new Tone.FMSynth().toDestination()
-        const now = Tone.now()
+        let now = Tone.now()
 
         synth.triggerAttack("C3", now)
-        synth.triggerRelease("C3", now + 3)
+        synth.triggerRelease()
     }
 
     function ignorance() {
