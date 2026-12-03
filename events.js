@@ -3,8 +3,6 @@ const mark_shock = document.getElementById("mark6")
 const mark_isolation = document.getElementById("mark7")
 const mark_split = document.getElementById("mark8")
 
-const synth = new Tone.Synth().toDestination()
-
 const presenting = new Map();
 presenting.set("ignorance", 0)
 presenting.set("shock", 0)
@@ -199,11 +197,8 @@ mark_isolation.addEventListener("markerLost", () => isolation(false))
 mark_split.addEventListener("markerLost", () => split(false))
 mark_shock.addEventListener("markerLost", () => shock(false))
 
-var audioActive = false
-
 function activate_tone() {
     Tone.start().then(() => {
-        audioActive = true
         document.getElementById("activateBtn").remove()
         runLoop()
     })
