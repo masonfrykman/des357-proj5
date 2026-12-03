@@ -3,6 +3,7 @@
   <head>
     <script src="https://aframe.io/releases/1.3.0/aframe.min.js"></script>
     <script src="https://raw.githack.com/AR-js-org/AR.js/3.4.5/aframe/build/aframe-ar.js"></script>
+    <script src="http://unpkg.com/tone"></script>
     <script src="events.js" defer></script>
   </head>
   <body style="margin: 0px; overflow: hidden;">
@@ -144,5 +145,7 @@
 
       <a-entity camera></a-entity>
     </a-scene>
+
+    <button onclick="activate_tone()" id="activateBtn">click me to turn on audio (this is a one-time step required for tone.js)</button>
   </body>
 </html>
