@@ -21,21 +21,16 @@
   <body style="margin: 0px; overflow: hidden;">
     <a-scene embedded arjs>
 
-      <!-- Your custom marker -->
+      <!-- Icon 5, ignorance-->
       <a-marker type="pattern" url="assets/0_55/pattern-icon_55-05.patt" id="mark5">
         
-        <!-- Parent Entity: Handles the spinning spin (Y-axis) and the hopping motion -->
-        <a-entity position="0 0.5 0"
-                  animation__hop="property: position; from: 0 0.5 0; to: 0 1.2 0; dir: alternate; loop: true; dur: 1200; easing: easeInOutSine"
-                  animation__spin="property: rotation; to: 0 360 0; loop: true; dur: 3000; easing: linear">
+        <a-entity position="0 0.5 0">
           
-          <!-- Child Entity: Tilts the text flat so it rotates horizontally like a rotor blade -->
           <a-entity rotation="-90 0 0">
             
-            <!-- Main Text -->
             <a-text value="WILLFUL IGNORANCE" 
                     align="center" 
-                    color="#00FF88" 
+                    color="#00ffcc" 
                     scale="1 1 1"
                     side="double">
             </a-text>
@@ -46,18 +41,13 @@
 
       </a-marker>
       
-      <!-- Your custom marker -->
+      <!-- Icon 6, shock -->
       <a-marker type="pattern" url="assets/0_55/pattern-icon_55-06.patt" id="mark6">
         
-        <!-- Parent Entity: Handles the spinning spin (Y-axis) and the hopping motion -->
-        <a-entity position="0 0.5 0"
-                  animation__hop="property: position; from: 0 0.5 0; to: 0 1.2 0; dir: alternate; loop: true; dur: 1200; easing: easeInOutSine"
-                  animation__spin="property: rotation; to: 0 360 0; loop: true; dur: 3000; easing: linear">
+        <a-entity position="0 0.5 0">
           
-          <!-- Child Entity: Tilts the text flat so it rotates horizontally like a rotor blade -->
           <a-entity rotation="-90 0 0">
             
-            <!-- Main Text -->
             <a-text value="ANTICIPATED" 
                     align="center" 
                     color="#ff00e6" 
@@ -71,15 +61,13 @@
 
       </a-marker>
 
+      <!-- Icon 7: isolation-->
       <a-marker type="pattern" url="assets/0_55/pattern-icon_55-07.patt" id="mark7">
         
-        <!-- Parent Entity: Handles the spinning spin (Y-axis) and the hopping motion -->
         <a-entity position="0 0.5 0">
           
-          <!-- Child Entity: Tilts the text flat so it rotates horizontally like a rotor blade -->
           <a-entity rotation="-90 0 0">
             
-            <!-- Main Text -->
             <a-text value="VOLUNTARY WITHDRAWAL" 
                     align="center" 
                     color="#8A8A8A" 
@@ -93,15 +81,13 @@
 
       </a-marker>
 
+      <!-- Icon 8: split-->
       <a-marker type="pattern" url="assets/0_55/pattern-icon_55-08.patt" id="mark8">
         
-        <!-- Parent Entity: Handles the spinning spin (Y-axis) and the hopping motion -->
         <a-entity position="0 0.5 0">
           
-          <!-- Child Entity: Tilts the text flat so it rotates horizontally like a rotor blade -->
           <a-entity rotation="-90 0 0">
             
-            <!-- Main Text -->
             <a-text value="IRRECONCILABLE DIFFERENCES" 
                     align="center" 
                     color="#ff00e6" 
