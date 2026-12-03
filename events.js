@@ -14,8 +14,15 @@ function pr_inc(name) {
 }
 
 function pr_dec(name) {
-    presenting.set(name, presenting.get(name) > 0 ? presenting.get(name) - 1 : 0)
+    presenting.set(name, presenting.get(name) > 0 ? presenting.get(name) - 1 : 0) // floor it
 }
+
+// MARK: event handlers
+
+// handles marker lost & found events emitted from AR.js
+// updates counters in the presenting map.
+// counters are then used to call the respective audio production functions
+
 
 function ignorance(sw) {
     function found() {
@@ -83,7 +90,10 @@ function split(sw) {
     }
 }
 
+// runs one cycle of audio output depending on the icons presented to the screen
 function runOnce() {
+
+    // MARK: audio production fns
     function isolation() {
         let synth = new Tone.FMSynth().toDestination()
         let now = Tone.now()
@@ -187,6 +197,8 @@ function runLoop() {
     setInterval(runOnce, 4200)
 }
 
+// attaches marker found & lost event handlers
+// MARK: DOM handling
 mark_ignorance.addEventListener("markerFound", () => ignorance(true))
 mark_isolation.addEventListener("markerFound", () => isolation(true))
 mark_split.addEventListener("markerFound", () => split(true))
@@ -201,5 +213,10 @@ function activate_tone() {
     Tone.start().then(() => {
         document.getElementById("activateBtn").remove()
         runLoop()
+        console.log("Successfully enabled audio!")
+    }).catch((reason) => {
+        console.error("Failed to enable audio!")
+        console.error(reason)
+        window.alert("Failed to enable audio! Please try again.")
     })
 }
