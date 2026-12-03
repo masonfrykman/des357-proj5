@@ -88,8 +88,12 @@ function runOnce() {
         let synth = new Tone.FMSynth().toDestination()
         let now = Tone.now()
 
+        let filter = new Tone.Filter("G5").toDestination()
+        synth.fan(filter)
+
         synth.triggerAttack("C3", now)
-        synth.triggerRelease()
+        synth.triggerAttack("C4", now + 2)
+        synth.triggerRelease(now + 4)
     }
 
     function ignorance() {
@@ -146,6 +150,10 @@ function dbg_trigger() {
     presenting.set("ignorance", c_ign)
     presenting.set("shock", c_sho)
     presenting.set("split", c_split)
+}
+
+function runLoop() {
+    setInterval(runOnce, 5000)
 }
 
 mark_ignorance.addEventListener("markerFound", () => ignorance(true))
