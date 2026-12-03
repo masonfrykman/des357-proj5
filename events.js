@@ -21,10 +21,12 @@ function pr_dec(name) {
 
 function ignorance(sw) {
     function found() {
+        console.log("HEY")
         pr_inc("ignorance")
     }
 
     function lost() {
+        console.log("BYE")
         pr_dec("ignorance")
     }
 
@@ -97,15 +99,46 @@ function runOnce() {
     }
 
     function ignorance() {
+        var cutoff = new Tone.Filter({
+          type: "lowpass",
+          frequency: 900,
+          rolloff: -24,
+          Q: 4
+        }).toDestination();
+        var wah = new Tone.AutoWah(50, 5, -30).connect(cutoff)
+        var reverb = new Tone.Reverb(3).connect(wah)
+        var isynth = new Tone.Synth().connect(reverb)
 
+        isynth.triggerAttackRelease("C3", "1", Tone.now())
+        isynth.triggerAttackRelease("D3", "1", Tone.now() + 1)
+        isynth.triggerAttackRelease("G3", "1", Tone.now() + 2)
+        isynth.triggerAttackRelease("E3", "1", Tone.now() + 3)
     }
 
     function shock() {
+        //var sf = new Tone.Filter("D1").toDestination()
+        //let now = Tone.now()
+
+        //var synthA = new Tone.FMSynth().connect(sf)
+
+        //synthA.triggerAttack("E4", "+1")
+        //synthA.triggerRelease("+4")
+
+        var reverb = new Tone.Reverb(3).toDestination()
+        var wah = new Tone.AutoWah(50, 5, -30).connect(reverb)
+        var isynth = new Tone.Synth().connect(reverb)
+        var dsynth = new Tone.Synth().connect(wah)
         
+        dsynth.triggerAttackRelease("C4", "1")
+        isynth.triggerAttackRelease("C7", "3", Tone.now() + 1)
     }
 
     function split() {
+        var wah = new Tone.AutoWah(50, 5, -30).toDestination()
+        var vib = new Tone.Vibrato(80, 0.7).connect(wah)
+        var synth = new Tone.Synth().connect(vib)
 
+        synth.triggerAttackRelease("C2", "4")
     }
 
     // get presenting values from map
@@ -153,7 +186,7 @@ function dbg_trigger() {
 }
 
 function runLoop() {
-    setInterval(runOnce, 5000)
+    setInterval(runOnce, 4200)
 }
 
 mark_ignorance.addEventListener("markerFound", () => ignorance(true))
@@ -172,5 +205,6 @@ function activate_tone() {
     Tone.start().then(() => {
         audioActive = true
         document.getElementById("activateBtn").remove()
+        runLoop()
     })
 }
